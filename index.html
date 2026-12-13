@@ -1,0 +1,372 @@
+<title>SNED 310 final reviewer</title>
+<meta name="claude:search" content="A study reviewer for an SNED 310 final exam on language and literacy instruction. Learners pick a topic, read short notes and commonly confused terms, flip flashcards, and answer practice questions with instant feedback, or take a mixed quiz. It looks like a highlighted study notebook with topic tabs and a large flashcard.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study aid for 3rd-year SNED students
+   IDEA a student's highlighted reviewer notebook with topic tabs, the way Filipino students prep for finals
+   PICTURE a large flashcard deck for the current topic, drawn as a lined index card
+   COLOUR white paper, chalkboard green band, ink near-black, highlighter yellow for key terms, red pen for wrong answers
+   TYPE Lexend (display, built for reading ease) + Atkinson Hyperlegible (text, built for low vision) fits an SNED course
+   LAYOUT laptop: green band with title and tabs; notes left, sticky flashcard right; practice below. phone: title, tabs, card, notes, practice */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121614);--paper:light-dark(#f6f8f5,#1b201d);--ink:light-dark(#191c1a,#e9ece9);--muted:light-dark(#4d5650,#a7b0aa);
+--green:light-dark(#1d4a37,#173a2c);--green2:light-dark(#2e6b51,#7fc7a5);--onGreen:#f2f7f3;
+--hl:light-dark(#ffe94d,#6b5f12);--hlInk:light-dark(#191c1a,#fff6c2);--line:light-dark(#d8ddd9,#2f3732);
+--card:light-dark(#fffdf3,#22261f);--rule:light-dark(#c9dcef,#33465c);--margin:light-dark(#e3747f,#b24f5a);
+--ok:light-dark(#1f7a4a,#80d9a6);--okBg:light-dark(#e2f4ea,#173024);--bad:light-dark(#b3261e,#ff9c94);--badBg:light-dark(#fbe5e3,#3a1d1b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Atkinson Hyperlegible",Verdana,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--green2);outline-offset:2px;border-radius:6px}
+.pad{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--green);color:var(--onGreen);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.25rem);padding-bottom:0}
+h1{font:700 clamp(32px,5vw,48px)/1.05 Lexend,sans-serif;letter-spacing:-.02em;margin:0 0 .5rem}
+.sub{margin:0 0 1.5rem;max-width:44rem;opacity:.92}
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin;padding-bottom:0}
+.tab{flex:0 0 auto;border:0;background:color-mix(in srgb,var(--onGreen) 12%,transparent);color:var(--onGreen);border-radius:10px 10px 0 0;padding:10px 14px 12px;text-align:left;line-height:1.25;min-height:44px}
+.tab small{display:block;font-size:13px;opacity:.8}
+.tab[aria-selected=true]{background:var(--bg);color:var(--ink)}
+.tab:hover:not([aria-selected=true]){background:color-mix(in srgb,var(--onGreen) 22%,transparent)}
+main{padding-block:2rem 3rem}
+.top{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:2rem;align-items:start}
+h2{font:700 clamp(26px,3.4vw,34px)/1.1 Lexend,sans-serif;letter-spacing:-.02em;margin:0 0 .35rem}
+h3{font:700 20px/1.25 Lexend,sans-serif;margin:1.75rem 0 .6rem}
+.lead{color:var(--muted);margin:0 0 1.25rem}
+mark{background:var(--hl);color:var(--hlInk);padding:0 .15em;border-radius:3px}
+.notes{display:grid;gap:12px}
+.note{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.note b.t{display:block;font-family:Lexend,sans-serif;font-weight:700;margin-bottom:2px}
+.note p{margin:0}
+.note ul{margin:.25rem 0 0;padding-left:1.15rem}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--paper);font-family:Lexend,sans-serif;font-weight:500}
+tr:last-child td{border-bottom:0}
+td:first-child{white-space:nowrap;font-weight:700}
+.mix{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:10px}
+.pair{border-left:5px solid var(--hl);padding:4px 0 4px 12px}
+.pair b{font-family:Lexend,sans-serif}
+.pair p{margin:2px 0 0;font-size:15.5px}
+.deck{position:sticky;top:calc(env(safe-area-inset-top,0px) + 16px)}
+.fc{width:100%;border:1px solid var(--line);border-radius:14px;background-color:var(--card);
+background-image:linear-gradient(to right,transparent 2.6rem,var(--margin) 2.6rem,var(--margin) calc(2.6rem + 2px),transparent calc(2.6rem + 2px)),repeating-linear-gradient(to bottom,transparent 0 3.1rem,var(--rule) 3.1rem calc(3.1rem + 1px),transparent calc(3.1rem + 1px) 2rem);
+background-size:auto,100% 2rem;background-position:0 0,0 1.1rem;
+min-height:300px;padding:22px 20px 22px 3.6rem;text-align:left;display:flex;flex-direction:column;justify-content:center;box-shadow:0 2px 0 var(--line)}
+.fc .side{font-size:14px;color:var(--muted);margin-bottom:6px}
+.fc .face{font:700 clamp(24px,3vw,32px)/1.2 Lexend,sans-serif;letter-spacing:-.01em}
+.fc.back .face{font:400 19px/1.55 "Atkinson Hyperlegible",sans-serif;letter-spacing:0}
+.fc .hint{margin-top:14px;font-size:14px;color:var(--muted)}
+.dnav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}
+.btn{border:1px solid var(--green2);background:none;color:var(--green2);border-radius:10px;padding:9px 16px;min-height:44px;font-weight:700}
+.btn.solid{background:var(--green2);color:var(--bg);border-color:var(--green2)}
+.btn:disabled{opacity:.4;cursor:default}
+.count{font-size:15px;color:var(--muted);white-space:nowrap}
+.q{border-top:1px solid var(--line);padding:18px 0}
+.q:first-of-type{border-top:0}
+.qt{font-weight:700;margin:0 0 10px}
+.qt span{color:var(--muted);font-weight:400;margin-right:6px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 12px;min-height:44px}
+.opt i{font-style:normal;font-weight:700;color:var(--muted);flex:0 0 1.2rem}
+.opt:hover:not(:disabled){border-color:var(--green2)}
+.opt:disabled{cursor:default}
+.opt.ok{background:var(--okBg);border-color:var(--ok)}
+.opt.ok i{color:var(--ok)}
+.opt.no{background:var(--badBg);border-color:var(--bad)}
+.opt.no i{color:var(--bad)}
+.why{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:var(--paper);font-size:15.5px}
+.why b.y{color:var(--ok)}.why b.n{color:var(--bad)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:6px}
+.score{font:700 20px/1.2 Lexend,sans-serif}
+.meter{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:6px;width:min(260px,60vw)}
+.meter i{display:block;height:100%;background:var(--green2);transition:width .3s}
+.quizbox{max-width:780px}
+.result{font:700 clamp(40px,8vw,64px)/1 Lexend,sans-serif;margin:.25rem 0}
+.missed{margin:1rem 0 0;padding-left:1.2rem}
+.missed li{margin:.5rem 0}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px;padding-block:1.25rem 2rem}
+@media (prefers-reduced-motion:reduce){.meter i{transition:none}}
+@media (max-width:860px){.top{grid-template-columns:minmax(0,1fr)}.deck{position:static;order:-1}.fc{min-height:240px}}
+@media print{header .tabs,.deck,.btn{display:none}header{background:none;color:#000}}
+</style>
+
+<header class="pad">
+  <div class="wrap">
+    <h1>SNED 310 final reviewer</h1>
+    <p class="sub">Covers every topic on the 75-item final. Read the notes, flip the flashcards, then test yourself. These are practice questions written for review, not the actual exam items.</p>
+    <div class="tabs" role="tablist" id="tabs"></div>
+  </div>
+</header>
+<main class="pad"><div class="wrap" id="view"></div></main>
+<footer class="pad"><div class="wrap">SNED 310 – Instructional Adaptations in Language and Literacy Instruction · Holy Cross of Davao College · First Semester 2026–2027</div></footer>
+
+<script>
+{
+const T=[
+{id:"components",tab:"Speech & language",title:"Speech, language, and the five components",lead:"Prelim topics. Know the three big terms, then the five components and where each sits in FORM → CONTENT → USE.",
+notes:[
+["Speech","The <mark>physical production of spoken sounds</mark>: articulation, voice, and fluency."],
+["Language","A shared system of symbols and rules for making meaning. It can be spoken, written, or signed."],
+["Communication","The <mark>broad exchange of information, ideas, and feelings</mark>, including gestures, pointing, and facial expressions. A child pointing to a cup to ask for water is communicating."],
+["Key point","A child can have a speech difficulty <mark>without</mark> having a language difficulty."],
+["ASHA's five components","Phonology, morphology, syntax, semantics, pragmatics. (Grammar and reading fluency are <i>not</i> on the list.)"]],
+table:{head:["Component","What it covers","Classic example","Group"],rows:[
+["Phonology","The sound system and rules for organizing sounds","Saying “tat” for “cat”","FORM"],
+["Morphology","Word structure; morphemes, the smallest units of meaning","cat + -s = cats","FORM"],
+["Syntax","Rules for word order and sentence structure","“Boy the ball kicked.”","FORM"],
+["Semantics","Meaning: vocabulary, word relationships, multiple meanings","Misunderstanding “under”","CONTENT"],
+["Pragmatics","Using language appropriately in social situations","Answering “How are you?” with “I have two dogs.”","USE"]]},
+pairs:[["Speech vs. language","Speech is producing sounds. Language is the system of meaning, and it can exist without speech (for example, sign language)."],
+["Phonology vs. morphology","Phonology is about sounds. Morphology is about meaningful word parts like -s, -ed, un-."],
+["Semantics vs. pragmatics","Semantics is what words mean. Pragmatics is whether language fits the social situation."]],
+cards:[["Speech","Physical production of spoken sounds."],["Language","A system of symbols and rules for meaning: spoken, written, or signed."],["Communication","Broad exchange of information, ideas, and feelings, including gestures."],["Phonology","The sound system of a language and how sounds are organized."],["Morpheme","The smallest unit of meaning, like -s in “cats.”"],["Syntax","Rules for arranging words in sentences."],["Semantics","The meaning of words and sentences; vocabulary and word relationships."],["Pragmatics","Using language appropriately in social situations."],["FORM / CONTENT / USE","FORM = phonology, morphology, syntax. CONTENT = semantics. USE = pragmatics."],["ASHA","The professional organization that names the five domains of language."]],
+qs:[
+["A child says “wabbit” for “rabbit” but speaks in full, well-ordered sentences. Which area most likely needs support?",["Phonology","Syntax","Semantics","Pragmatics"],0,"Substituting one sound for another is a sound-system issue. His sentences are fine, so syntax is not the problem."],
+["A learner says, “I goed to the store yesterday.” The error is mainly in",["morphology.","phonology.","semantics.","pragmatics."],0,"The learner added the past-tense morpheme -ed to an irregular verb. That is a word-structure (morphology) error."],
+["A learner keeps talking about trains even after classmates try to change the topic, and does not notice they are bored. Which component is involved?",["Pragmatics","Semantics","Syntax","Phonology"],0,"Staying on topic and reading listeners' reactions are social uses of language."],
+["A toddler calls every four-legged animal “dog.” This reflects developing",["semantics.","morphology.","phonology.","pragmatics."],0,"The child is still sorting out what the word means, which is semantics."],
+["In the FORM → CONTENT → USE framework, which component belongs to USE?",["Pragmatics","Semantics","Syntax","Morphology"],0,"USE is pragmatics. CONTENT is semantics, and FORM is phonology, morphology, and syntax."],
+["A deaf learner signs fluently in Filipino Sign Language but does not speak. Which statement is accurate?",["The learner has language even without speech.","The learner has no language, because language must be spoken.","The learner communicates but does not use a language system.","The learner's main difficulty is in pragmatics."],0,"Language can be signed. Speech and language are not the same thing."]]},
+
+{id:"emergent",tab:"Emergent literacy",title:"Emergent literacy and language milestones",lead:"Prelim topics. Learn the six stages in order and the five components of emergent literacy.",
+notes:[
+["Emergent literacy","The <mark>early knowledge, skills, attitudes, and behaviors that develop before conventional reading and writing</mark>."],
+["NAEYC","Literacy development begins <mark>long before formal instruction</mark>. It is built through meaningful, playful experiences with books, print, sounds, and writing."],
+["Many skills at once","Emergent literacy skills grow <mark>at the same time</mark>, not one skill fully mastered before the next."],
+["Five components","Oral language, phonological awareness, alphabet knowledge, book knowledge, emergent writing."],
+["NIDCD","Children vary in speech and language development but generally follow a natural progression. Two-word combinations and short phrases appear in the 2nd and 3rd years."],
+["Milestones are guides","They describe a range of typical development, not strict labels. Early does not automatically mean gifted, and late does not automatically mean a disorder."],
+["Why vocabulary matters","Comprehension depends on understanding the words in the text, so oral language builds reading comprehension."],
+["What helps","Print-rich classrooms, interactive read-alouds, conversations, songs, and rhymes."]],
+table:{head:["Stage","Age","What you see"],rows:[
+["Prelinguistic Communication","Birth–12 mo","Crying, eye gaze, facial expressions, cooing, gestures, joint attention"],
+["Babbling & Intentional Communication","6–12 mo","Repeated syllables (“ba-ba-ba”); waving and pointing used on purpose to get attention"],
+["First Words","Around 12 mo+","Single meaningful words; the holophrase (one word = a whole idea)"],
+["Two-Word & Early Multiword","18–24 mo","“More juice,” “Daddy car”: short phrases showing relationships"],
+["Sentence & Vocabulary Expansion","2–4 yrs","Rapid growth in vocabulary, sentence length, grammar, comprehension; lots of questions"],
+["Complex Language & Discourse","4–5 yrs+","Longer complex sentences, storytelling, awareness of rhyme, print, letters, sounds (the bridge to formal literacy)"]]},
+pairs:[["Prelinguistic vs. Babbling & Intentional","Both have gestures, but in the babbling stage the child uses them deliberately, like pointing to get what they want."],
+["First Words vs. Two-Word","“Up!” meaning “pick me up” is one word (holophrase). “More juice” is two words."],
+["Phonological awareness vs. alphabet knowledge","Phonological awareness is about hearing sounds (rhymes, syllables). Alphabet knowledge is about letters and their names."],
+["Language functions","“Why is the dog outside?” = question and protest. Others: describe and explain, imagine and tell stories, greet."]],
+cards:[["Emergent literacy","Early knowledge, skills, attitudes, and behaviors before conventional reading and writing."],["Holophrase","A single word that carries the meaning of a whole sentence."],["Joint attention","Child and adult focusing on the same thing; part of prelinguistic communication."],["Emergent writing","Scribbles, letter-like forms, invented spelling, writing one's name."],["Book knowledge","Knowing how books work: front cover, turning pages, reading direction."],["Phonological awareness","Hearing and playing with sounds: rhymes, syllables, beginning sounds."],["NAEYC","Says literacy begins long before formal instruction, through playful experiences."],["NIDCD","Says children vary in rate but follow a natural progression."]],
+qs:[
+["A 14-month-old raises her arms and says “Up!” to mean “Pick me up.” This shows",["a holophrase in the First Words stage.","a two-word combination.","babbling and intentional communication.","prelinguistic communication."],0,"One word standing for a whole idea is a holophrase, typical of the First Words stage."],
+["A 3-year-old asks many “why” questions and her sentences and vocabulary are growing quickly. Which stage fits best?",["Sentence & Vocabulary Expansion","Complex Language & Discourse","Two-Word & Early Multiword Combinations","First Words"],0,"Ages 2–4 bring rapid growth in vocabulary, sentence length, grammar, and comprehension."],
+["A child “reads” a favorite book by holding it right side up, turning pages front to back, and retelling from the pictures. Which component is shown?",["Book knowledge","Alphabet knowledge","Phonological awareness","Emergent writing"],0,"Knowing how a book is handled and read is book knowledge."],
+["A child writes “KT” for “cat” on a birthday card. This is an example of",["emergent writing.","alphabet knowledge only.","book knowledge.","oral language."],0,"Invented spelling is part of emergent writing."],
+["A 5-year-old notices that “sun” and “fun” sound alike and points out the letter S on a sign. Which stage fits best?",["Complex Language & Discourse","Sentence & Vocabulary Expansion","Two-Word & Early Multiword Combinations","Babbling & Intentional Communication"],0,"Growing awareness of rhyme, print, and letters marks the bridge into formal literacy."],
+["A teacher notices a 4-year-old uses fewer words than classmates. What is the best first response?",["Observe and record the child's language over time while giving rich language experiences","Label the child as having a language disorder so support can start","Wait without observing, since all children catch up on their own","Start daily phonics drills to speed up spoken language"],0,"Milestones are guides. Observe and support first, and refer if concerns continue."]]},
+
+{id:"l1",tab:"Lesson 1",title:"Curriculum framework and multiliteracies",lead:"Midterm Lesson 1. The goal of the curriculum, multiliteracies, the four pedagogy components, and the six principles.",
+notes:[
+["Goal","Develop <mark>communicative competence and multiliteracies</mark>. Language is the foundation of all learning."],
+["Ideal graduate","Communicates effectively and appropriately; uses language to think and solve problems; appreciates Philippine and world literature; makes meaning from printed, spoken, visual, and digital texts."],
+["Multiliteracies","From the <mark>New London Group (1996)</mark>. Two reasons literacy is more than print: <b>multimodality</b> (words, images, sound, gestures, space) and <b>linguistic and cultural diversity</b> (moving between languages and communities)."],
+["Structure","Key stages: K–3, 4–6, 7–10, 11–12. <b>Content standards</b> = what learners know. <b>Performance standards</b> = what learners can do. <b>Learning competencies</b> = specific skills per grade and quarter."],
+["Tracing a strand","Follow one strand (like reading comprehension) across key stages to see how its competencies grow more complex."],
+["MATATAG","Phased in since SY 2024–2025. <mark>Fewer competencies</mark>, stronger focus on foundational literacy."]],
+table:{head:["Pedagogy component","Meaning","Example"],rows:[
+["Situated practice","Learning through real-life experience","Sharing what families did in the last flood"],
+["Overt instruction","Explicit teaching of concepts and conventions","Teacher shows how a poster is built"],
+["Critical framing","Questioning a text's purpose, audience, and context","Who made this advisory, and who is left out?"],
+["Transformed practice","Using learning to create new texts","Making a safety poster for the barangay"]]},
+pairs:[["Six principles","Spiral progression (revisit deeper), interaction (learn with others), integration (skills taught together), learner-centeredness (start from learners), contextualization (use local context), construction (learners build meaning)."],
+["Integration vs. contextualization","Integration = teaching grammar inside reading or writing. Contextualization = using local stories, places, and culture."],
+["Content vs. performance standard","“Demonstrates understanding of…” is content. “Writes / delivers / creates…” is performance."]],
+cards:[["Communicative competence","Using language effectively and appropriately in real situations."],["New London Group","Introduced multiliteracies in 1996."],["Multimodality","Meaning made through words, images, sound, gestures, and space together."],["Critical framing","Questioning a text's purpose, audience, and context."],["Transformed practice","Applying learning to create new texts in new contexts."],["Construction","Learners actively build meaning instead of just receiving it."],["Performance standard","What learners should be able to do with what they know."],["MATATAG","Curriculum since SY 2024–2025: fewer competencies, focus on foundational literacy."]],
+qs:[
+["Learners watch a tourism video about Davao and explain how its music, images, and narration persuade viewers. This activity mainly builds awareness of",["multimodality.","linguistic and cultural diversity.","spiral progression.","integration."],0,"Several modes (sound, image, words) work together to make meaning."],
+["Using a model letter, a teacher explicitly points out and labels each part of a friendly letter. Which pedagogy component is this?",["Overt instruction","Situated practice","Critical framing","Transformed practice"],0,"Explicit teaching of conventions is overt instruction."],
+["After studying sample announcements, learners write their own radio announcement in Cebuano for a barangay clean-up drive. Which component is this?",["Transformed practice","Overt instruction","Critical framing","Situated practice"],0,"They apply what they learned to create a new text for a new context."],
+["“The learner demonstrates understanding of how a paragraph is organized.” This statement is a",["content standard.","performance standard.","key stage.","guiding principle."],0,"“Demonstrates understanding” describes what learners should know."],
+["A teacher lets learners work out a new word's meaning from context clues before she explains it. Which principle is this?",["Construction","Integration","Interaction","Contextualization"],0,"Learners actively build the meaning themselves."],
+["Which statement accurately describes the MATATAG Curriculum?",["It reduces the number of competencies and strengthens the focus on foundational literacy.","It adds more competencies per quarter to deepen each subject.","It makes the mother tongue a required subject in all grade levels.","It removes viewing from the macro skills to focus on print."],0,"MATATAG trims competencies and puts foundational literacy first."]]},
+
+{id:"l2",tab:"Lesson 2",title:"Macro skills and domains of literacy",lead:"Midterm Lesson 2. Five macro skills, the literacy domains, and how the focus shifts across key stages.",
+notes:[
+["Receptive (taking in)","Listening, reading, <mark>viewing</mark>."],
+["Productive (putting out)","Speaking, writing."],
+["Viewing","The skill K to 12 <mark>added</mark> to the traditional four. It links to multiliteracies."],
+["Integrated","Macro skills are meant to be used together in one lesson, not taught on separate days."],
+["Mother tongue first","In K–3, foundational domains were introduced first in the mother tongue (the bridge to Lesson 3)."]],
+table:{head:["Key stage","Emphasis"],rows:[
+["K–3","Learning to read: oral language, phonological awareness, alphabet, phonics, print knowledge"],
+["4–6","Reading to learn: fluency, vocabulary, comprehension of varied texts, composition"],
+["7–10","Strands consolidate: comprehension, vocabulary, literature, writing, oral language, grammar"],
+["11–12","Academic, professional, and disciplinary literacy"]]},
+pairs:[["Phonological awareness vs. phonics","Phonological awareness is hearing sounds (no letters needed). Phonics is connecting letters to sounds to read words."],
+["Fluency vs. comprehension","Fluency = accuracy, speed, expression. Comprehension = understanding what was read."],
+["Book & print knowledge vs. study strategies","Print knowledge = how books work. Study strategies = finding and organizing information (index, glossary, notes)."]],
+cards:[["Receptive skills","Listening, reading, viewing: taking in language."],["Productive skills","Speaking, writing: producing language."],["Fluency","Reading with accuracy, speed, and expression."],["Phonics and word recognition","Connecting letters to sounds to decode words."],["Study strategies","Locating, organizing, and using information."],["Attitude toward language and literature","Developing a love of reading and language."],["Learning to read → reading to learn","The shift from K–3 to Grades 4–6."]],
+qs:[
+["Which activity uses only receptive skills?",["Listening to a podcast while viewing its slides","Watching a video, then discussing it in pairs","Reading a story, then writing a summary","Listening to a poem, then reciting it"],0,"Listening and viewing both take language in. The others add speaking or writing."],
+["A learner reads a passage accurately but slowly, word by word, with no expression. Which domain needs the most support?",["Fluency","Phonics and word recognition","Reading comprehension","Oral language"],0,"The words are read correctly, so decoding is fine. Speed and expression are part of fluency."],
+["Orally, a teacher asks learners to change the /b/ in “bat” to /k/ to make a new word. Which domain is this?",["Phonological awareness","Phonics and word recognition","Spelling","Alphabet knowledge"],0,"Manipulating sounds by ear, with no letters, is phonological awareness."],
+["Grade 5 learners use a glossary and take notes from an encyclopedia for a report. Which domain is this?",["Study strategies","Vocabulary development","Book and print knowledge","Reading comprehension"],0,"Finding and organizing information is a study strategy."],
+["In which key stage does literacy focus on academic, professional, and disciplinary uses?",["Grades 11–12","Grades 7–10","Grades 4–6","K–3"],0,"Senior High School targets academic and professional literacy."],
+["A learner often borrows books from the class library and recommends them to classmates. Which domain does this show?",["Attitude toward language, literacy, and literature","Reading comprehension","Study strategies","Oral language"],0,"This shows a love of reading."]]},
+
+{id:"l3",tab:"Lesson 3",title:"Mother tongue, MTB-MLE, and bridging",lead:"Midterm Lesson 3. Know the bridging idea well, and keep the old policy and the current policy separate.",
+notes:[
+["Why it matters","A learner's difficulty may come from the <mark>language of instruction</mark>, not their ability."],
+["Mother tongue","In the earlier framework, the language the child <mark>knows best or uses most</mark>. It is not always the community's main language."],
+["MTB-MLE","Uses the learner's familiar language as a resource while building more languages. Institutionalized by <mark>DepEd Order No. 74, s. 2009</mark>, with the MLE Bridging Plan."],
+["L1–L2–L3","L1 = mother tongue, L2 = Filipino, L3 = English. The first language is never thrown away."],
+["Benefits","Understanding, participation, concept development, cultural connection, and support for learning more languages."],
+["Bridging","Helping learners <mark>carry concepts, vocabulary, and skills from a familiar language into a new one</mark>. Not word-for-word translation."],
+["SNED principle","Do not confuse limited proficiency in the language of instruction with a disability."]],
+table:{head:["Year","Policy","What it did"],rows:[
+["2009","DO 74, s. 2009","Institutionalized MTB-MLE; included the Bridging Plan"],
+["2013","RA 10533","Built MTB-MLE into K to 12 (historical framework)"],
+["Oct 2024","RA 12027","Ended the mandatory use of mother tongue as medium of instruction in K–3; optional in qualifying monolingual classes"],
+["SY 2025–26","DO 020, s. 2025","Filipino and English are the primary media in K–3, plus Filipino Sign Language for deaf and hard-of-hearing learners; regional languages as auxiliary media through translanguaging"]]},
+pairs:[["Bridging sequence","Home-language concept → picture or object → Filipino term → English term → use the new term in a sentence."],
+["RA 12027 vs. DO 020, s. 2025","RA 12027 is the law that ended the mandate. DO 020 is DepEd's order that sets the new media of instruction."],
+["Historical vs. current","Historical: RA 10533 → MTB-MLE. Current: RA 12027 + DO 020, s. 2025."]],
+cards:[["Mother tongue","The language a child knows best or uses most."],["MTB-MLE","Mother Tongue-Based Multilingual Education."],["DO 74, s. 2009","Institutionalized MTB-MLE and included the Bridging Plan."],["Language bridging","Transferring concepts, words, and skills from a familiar language to a new one."],["RA 12027","2024 law ending mandatory mother tongue as medium of instruction in K–3."],["DO 020, s. 2025","Filipino and English (plus FSL) as primary media in K–3 from SY 2025–2026."],["Translanguaging","Using regional languages as auxiliary support during language transitions."]],
+qs:[
+["In the L1–L2–L3 framework of the MLE Bridging Plan, L3 refers to",["English.","Filipino.","the mother tongue.","a regional language."],0,"L1 is the mother tongue, L2 is Filipino, and L3 is English."],
+["A teacher shows a picture of rain, asks for the Hiligaynon word, gives the Filipino and English words, then has learners use “rain” in a sentence. This is",["language bridging.","word-for-word translation.","a modification.","spiral progression."],0,"The teacher starts from a known concept and connects it across languages."],
+["A Maranao-speaking Grade 3 learner fails an English-only math word-problem test but solves the same problems when they are read to him in Maranao. What is the most reasonable interpretation?",["The language of the test may be the barrier, not his math ability.","He has a math learning disability that needs formal assessment.","He depends on being read to and should practice silent reading.","The Maranao version was easier, so the results do not count."],0,"Strong performance in his familiar language suggests the barrier is the language of instruction."],
+["Which law discontinued the mandatory use of the mother tongue as medium of instruction in Kindergarten to Grade 3?",["RA 12027","RA 10533","DO 74, s. 2009","DO 020, s. 2025"],0,"RA 12027 (2024) amended RA 10533. DO 020 is the DepEd order that followed it."],
+["Which of these is NOT a reason given for using the learner's familiar language?",["It removes the need to learn additional languages.","It helps the learner participate in discussions.","It connects learning to the learner's culture.","It lets the learner build concepts without fighting an unfamiliar language."],0,"A strong first language actually supports learning more languages; it does not replace them."],
+["All learners in a Grade 1 class speak Cebuano, and the school meets DepEd's requirements. Under current policy, the school",["may continue using Cebuano as medium of instruction.","must switch to English as the only medium.","must use Cebuano as the mandatory medium.","may not use Cebuano in any form."],0,"Qualifying monolingual classes may keep using the learner's language."]]},
+
+{id:"l4",tab:"Lesson 4",title:"Spiral progression",lead:"Midterm Lesson 4. Spiral vs. repetition, and the four places a teacher can adapt.",
+notes:[
+["Definition","Skills, grammatical items, structures, and text types are <mark>taught, revised, and revisited at increasing levels of difficulty and sophistication</mark>."],
+["Foundation","Earlier learning becomes the foundation for later, harder learning, so early skills cannot be skipped."],
+["Retelling example","Gr 1: retell with pictures → Gr 2: retell and identify key events → Gr 3: retell, sequence, find the main idea → later: analyze themes and evidence."],
+["Across grades","Kindergarten: oral language, listening, sounds, print. Primary: phonics, fluency, comprehension. Intermediate: harder texts, analysis, research skills."],
+["SNED","Learners can work on the same broad competency with different access, support, or ways of responding."],
+["Formula","Curriculum Goal + Learner Needs + Appropriate Supports = <mark>Accessible Instruction</mark>"]],
+table:{head:["Repetition","Spiral progression"],rows:[
+["Same task again","Same skill, revisited"],["Same difficulty","More complex each time"],["Memorizing","Deeper application"],["Same context","New contexts"],["Same expected performance","More independence"]]},
+pairs:[["Input","How information is presented (audio, large print, read-aloud)."],["Process","How the learner works with it (modeling, guided steps, peer buddy)."],["Output","How the learner shows learning (oral answer, pointing, AAC, drawing)."],["Environment","The space around the learner (seating, noise, lighting, routines)."]],
+cards:[["Spiral progression","Revisiting skills at increasing difficulty and sophistication."],["Repetition","Same task at the same difficulty."],["Input","How information is presented to the learner."],["Process","How the learner engages with the material."],["Output","How the learner demonstrates understanding."],["Environment","Conditions that support participation."],["Accessible instruction","Curriculum goal + learner needs + appropriate supports."]],
+qs:[
+["Grade 1 writes a sentence, Grade 3 writes a paragraph with a topic sentence, and Grade 5 writes a multi-paragraph essay. This shows",["spiral progression.","repetition.","modification.","integration."],0,"The same writing skill comes back at higher levels of complexity."],
+["A teacher gives a learner a recorded reading of the assigned story. Which area is adapted?",["Input","Process","Output","Environment"],0,"It changes how the information is presented."],
+["A learner shows understanding of a story by acting it out instead of writing a summary. Which area is adapted?",["Output","Input","Process","Environment"],0,"It changes how the learner demonstrates learning."],
+["A teacher breaks a task into small steps and gives a checklist the learner follows while working. Which area is adapted?",["Process","Input","Output","Environment"],0,"It changes how the learner works through the task."],
+["A learner wears noise-reducing earmuffs during independent work. Which area is adapted?",["Environment","Input","Process","Output"],0,"It changes the conditions around the learner."],
+["Which situation best shows “same goal, different access”?",["The class identifies a story's main character; one learner chooses from picture cards while others write.","The class identifies a story's main character; one learner colors a picture of the setting instead.","The class reads the story again using last year's worksheet.","One learner skips the story and works on a different competency."],0,"The goal stays the same; only the way the learner responds changes."]]},
+
+{id:"l5",tab:"Lesson 5",title:"Unpacking competencies for adaptation",lead:"Midterm Lesson 5. Unpack before you teach, choose adaptations from strengths and barriers, and know adaptation from modification.",
+notes:[
+["Unpacking","Breaking a broad competency into the smaller <mark>knowledge, skills, processes, and performance</mark> learners need."],
+["Template","Competency → Knowledge → Skills → Process → Product/Performance → Possible barrier → Adaptation → Assessment."],
+["Adaptation","Changes <mark>how</mark> the learner accesses or shows learning; the competency stays. Examples: large print, audio, visuals, extra time, AAC, graphic organizers."],
+["Modification","Changes the <mark>level, scope, complexity, or expected outcome</mark>. Example: “analyze the theme” becomes “name the main character.”"],
+["Assessment","Measure the intended skill. If the target is the main idea, the learner may select, say, point to, or write it."]],
+table:{head:["Step","Decision process"],rows:[["1","Identify the competency"],["2","Unpack the competency"],["3","Identify the learner's strengths"],["4","Identify the barrier"],["5","Determine the entry point"],["6","Select the adaptation"],["7","Implement"],["8","Assess"],["9","Adjust"]]},
+pairs:[["Content","What does the learner need to access?"],["Process","How will the learner engage with the content?"],["Product","How can the learner demonstrate learning?"],["Environment","What conditions affect participation?"]],
+cards:[["Unpacking","Breaking a competency into knowledge, skills, process, and performance."],["Adaptation","Changes access or response; keeps the competency."],["Modification","Changes the expected learning outcome itself."],["Entry point","Where to adapt: content, process, product, or environment."],["Step after “identify the barrier”","Determine the entry point."],["Last step","Adjust: change what isn't working."]],
+qs:[
+["The competency is “Write a friendly letter with all its parts.” Which item belongs under SKILLS?",["Arranging the heading, greeting, body, closing, and signature in order","Knowing the five parts of a friendly letter","A completed friendly letter","A letter template with labeled boxes"],0,"Skills are what the learner must be able to do. Knowing the parts is knowledge; the finished letter is the product; the template is an adaptation."],
+["What is the first step in the adaptation decision-making process?",["Identify the competency","Identify the learner's strengths","Identify the barrier","Select the adaptation"],0,"Everything starts from what the curriculum expects."],
+["Which step comes right before “Implement”?",["Select the adaptation","Determine the entry point","Assess","Adjust"],0,"Choose the support first, then try it in class."],
+["Which of these is a modification?",["The learner writes a two-sentence note instead of a full friendly letter with all its parts.","The learner dictates the friendly letter to a scribe.","The learner uses a letter template with labeled boxes.","The learner is given extra time to finish the friendly letter."],0,"A two-sentence note lowers the expected outcome. The others keep the full letter as the goal."],
+["A teacher asks, “What does the learner need to access?” Which entry point is this?",["Content","Process","Product","Environment"],0,"Content is about what information the learner must reach."],
+["After implementing and assessing an adaptation, the learner still cannot complete the task. What should the teacher do next?",["Adjust the adaptation and try again","Modify the competency right away","Stop adapting, since the plan failed","Refer the learner to SPED immediately"],0,"The process ends with adjusting what isn't working."]]}
+];
+
+let cur=0, fi=0, flipped=false, mode="topic", qz=null;
+const store={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let best=store.get("sned310-best",{});
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const total=T.reduce((a,t)=>a+t.qs.length,0);
+
+function shuffleOpts(q){const idx=q[1].map((_,i)=>i);for(let i=idx.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[idx[i],idx[j]]=[idx[j],idx[i]]}return{stem:q[0],opts:idx.map(i=>q[1][i]),key:idx.indexOf(q[2]),why:q[3]}}
+
+function tabs(){
+  $("#tabs").innerHTML=T.map((t,i)=>`<button class="tab" role="tab" data-i="${i}" aria-selected="${mode==="topic"&&i===cur}">${t.tab}<small>${best[t.id]!==undefined?`Best ${best[t.id]}/${t.qs.length}`:`${t.qs.length} practice items`}</small></button>`).join("")+
+  `<button class="tab" role="tab" data-i="quiz" aria-selected="${mode==="quiz"}">Mixed quiz<small>All ${total} items</small></button>`;
+  $("#tabs").querySelectorAll(".tab").forEach(b=>b.onclick=()=>{if(b.dataset.i==="quiz"){startQuiz()}else{mode="topic";cur=+b.dataset.i;fi=0;flipped=false;render()}try{history.replaceState(null,"","#"+(b.dataset.i==="quiz"?"quiz":T[cur].id))}catch(e){}});
+}
+
+function card(){
+  const t=T[cur],c=t.cards[fi];
+  return `<button class="fc ${flipped?"back":""}" id="fc" aria-live="polite"><span class="side">${flipped?"Definition":"Term"} · card ${fi+1} of ${t.cards.length}</span><span class="face">${esc(flipped?c[1]:c[0])}</span><span class="hint">${flipped?"Tap to see the term":"Say the definition out loud, then tap to check"}</span></button>
+  <div class="dnav"><button class="btn" id="prev" ${fi===0?"disabled":""}>Previous</button><span class="count">${fi+1} / ${t.cards.length}</span><button class="btn solid" id="next" ${fi===t.cards.length-1?"disabled":""}>Next card</button></div>`;
+}
+function bindCard(){
+  const t=T[cur];
+  $("#fc").onclick=()=>{flipped=!flipped;$("#deck").innerHTML=card();bindCard()};
+  $("#prev").onclick=()=>{if(fi>0){fi--;flipped=false;$("#deck").innerHTML=card();bindCard()}};
+  $("#next").onclick=()=>{if(fi<t.cards.length-1){fi++;flipped=false;$("#deck").innerHTML=card();bindCard()}};
+}
+
+function qHTML(q,n,id){
+  return `<div class="q" data-id="${id}"><p class="qt"><span>${n}.</span>${esc(q.stem)}</p><div class="opts">${q.opts.map((o,j)=>`<button class="opt" data-j="${j}"><i>${"ABCD"[j]}</i><span>${esc(o)}</span></button>`).join("")}</div><div class="whybox"></div></div>`;
+}
+function answer(el,q,j){
+  el.querySelectorAll(".opt").forEach(b=>b.disabled=true);
+  const btns=el.querySelectorAll(".opt");btns[q.key].classList.add("ok");
+  const right=j===q.key;if(!right)btns[j].classList.add("no");
+  el.querySelector(".whybox").innerHTML=`<p class="why">${right?'<b class="y">Correct.</b> ':`<b class="n">Not quite. The answer is ${"ABCD"[q.key]}.</b> `}${esc(q.why)}</p>`;
+  return right;
+}
+
+function render(){
+  tabs();
+  if(mode==="quiz"){renderQuiz();return}
+  const t=T[cur];
+  const qs=t.qs.map(shuffleOpts);
+  let got=0,done=0;
+  $("#view").innerHTML=`<div class="top"><div>
+    <h2>${t.title}</h2><p class="lead">${t.lead}</p>
+    <div class="notes">${t.notes.map(n=>`<div class="note"><b class="t">${n[0]}</b><p>${n[1]}</p></div>`).join("")}</div>
+    <h3>At a glance</h3><div class="tbl"><table><thead><tr>${t.table.head.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${t.table.rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
+    <h3>Don't mix these up</h3><div class="mix">${t.pairs.map(p=>`<div class="pair"><b>${p[0]}</b><p>${esc(p[1])}</p></div>`).join("")}</div>
+  </div><aside class="deck"><h3 style="margin-top:0">Flashcards</h3><div id="deck">${card()}</div></aside></div>
+  <h3 style="margin-top:2.5rem">Test yourself</h3>
+  <div class="bar"><div><div class="score" id="sc">0 of ${qs.length} answered</div><div class="meter"><i id="mt" style="width:0%"></i></div></div><button class="btn" id="redo">Try again (choices reshuffle)</button></div>
+  <div id="qs">${qs.map((q,i)=>qHTML(q,i+1,i)).join("")}</div>
+  ${cur<T.length-1?`<p style="margin-top:1.5rem"><button class="btn solid" id="nextT">Next topic: ${T[cur+1].tab}</button></p>`:`<p style="margin-top:1.5rem"><button class="btn solid" id="nextT">Take the mixed quiz</button></p>`}`;
+  bindCard();
+  $("#qs").querySelectorAll(".q").forEach(el=>{const q=qs[+el.dataset.id];el.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+    if(answer(el,q,+b.dataset.j))got++;done++;
+    $("#sc").textContent=done===qs.length?`Score: ${got} / ${qs.length}`:`${got} correct · ${done} of ${qs.length} answered`;
+    $("#mt").style.width=(done/qs.length*100)+"%";
+    if(done===qs.length&&(best[t.id]===undefined||got>best[t.id])){best[t.id]=got;store.set("sned310-best",best);tabs()}
+  })});
+  $("#redo").onclick=()=>render();
+  $("#nextT").onclick=()=>{if(cur<T.length-1){cur++;fi=0;flipped=false;render();try{history.replaceState(null,"","#"+T[cur].id)}catch(e){}}else startQuiz();$("header").scrollIntoView()};
+}
+
+function startQuiz(){
+  mode="quiz";
+  const all=[];T.forEach(t=>t.qs.forEach(q=>all.push({...shuffleOpts(q),topic:t.tab})));
+  for(let i=all.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[all[i],all[j]]=[all[j],all[i]]}
+  qz={items:all,i:0,got:0,missed:[],answered:false};render();
+}
+function renderQuiz(){
+  const z=qz;
+  if(z.i>=z.items.length){
+    const pct=Math.round(z.got/z.items.length*100);
+    $("#view").innerHTML=`<div class="quizbox"><h2>Mixed quiz results</h2><p class="result">${z.got} / ${z.items.length}</p><p class="lead">${pct}% correct. ${pct>=80?"You're in good shape. Review the items you missed below.":pct>=60?"Almost there. Go back to the topics where you missed the most.":"Spend more time on the notes and flashcards, then try again."}</p>
+    ${z.missed.length?`<h3>Items to review</h3><ol class="missed">${z.missed.map(m=>`<li><b>${esc(m.topic)}:</b> ${esc(m.stem)}<br><span style="color:var(--ok)">Answer: ${esc(m.opts[m.key])}</span></li>`).join("")}</ol>`:""}
+    <p style="margin-top:1.5rem"><button class="btn solid" id="again">Take it again</button></p></div>`;
+    $("#again").onclick=startQuiz;return;
+  }
+  const q=z.items[z.i];
+  $("#view").innerHTML=`<div class="quizbox"><div class="bar"><div><div class="score">Question ${z.i+1} of ${z.items.length}</div><div class="meter"><i style="width:${z.i/z.items.length*100}%"></i></div></div><span class="count">${z.got} correct so far · ${esc(q.topic)}</span></div>
+  <div id="one">${qHTML(q,z.i+1,0)}</div><p><button class="btn solid" id="nx" disabled>${z.i===z.items.length-1?"See results":"Next question"}</button></p></div>`;
+  const el=$("#one .q");
+  el.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{if(answer(el,q,+b.dataset.j))z.got++;else z.missed.push(q);$("#nx").disabled=false;$("#nx").focus()});
+  $("#nx").onclick=()=>{z.i++;renderQuiz()};
+}
+
+const h=location.hash.slice(1);
+if(h==="quiz")startQuiz();else{const k=T.findIndex(t=>t.id===h);if(k>=0)cur=k;render()}
+}
+</script>
